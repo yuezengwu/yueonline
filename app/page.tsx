@@ -76,26 +76,7 @@ export default function Home() {
             <em className="lead" translate="no">
               {intro.lead}
             </em>
-            <span>
-              {intro.rest.split("first-tree.ai").map((part, i, arr) =>
-                i < arr.length - 1 ? (
-                  <span key={i}>
-                    <span translate="no">{part}</span>
-                    <a
-                      className="inline-link"
-                      href="https://first-tree.ai"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      translate="no"
-                    >
-                      first-tree.ai
-                    </a>
-                  </span>
-                ) : (
-                  <span key={i}>{part}</span>
-                ),
-              )}
-            </span>
+            {intro.rest}
           </p>
         </div>
 

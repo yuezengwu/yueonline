@@ -1,4 +1,4 @@
-# 3000 Followers
+# My X Followers
 
 作品入口保持 `/visuals/first-thousand`。当前版本（2026-09-23）将空间与原版照片墙整合进网站正式构建；65 项自动测试与本地成品浏览器复验通过。真机触控、低端 GPU 等仍需设备验收。本地验收记录位于任务工作区 `.runtime/release-fixes-validation.md`；部署与线上复验另行记录，不沿用先前版本的通过结论。
 

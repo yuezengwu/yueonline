@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
+        source: "/visuals/ermine",
+        destination: "/visuals/ermine/index.html",
+      },
+      {
         source: "/visuals/first-thousand",
         destination: "/visuals/first-thousand/index.html",
       },
@@ -16,6 +20,10 @@ const nextConfig: NextConfig = {
   // 基础安全响应头(在 Vercel/SSR 下生效)
   async headers() {
     return [
+      {
+        source: "/visuals/ermine/assets/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
       {
         source: "/visuals/first-thousand/assets/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],

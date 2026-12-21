@@ -19,33 +19,22 @@ export const site = {
   name: "YUE",
   nameZh: "岳增五",
   title: "YUE",
-  description:
-    "岳增五（YUE）——AI builder, engineer at first-tree.ai。解决 agents 在生产环境与应用场景中的工程问题，关注 AI 在真实生活中的能力边界。",
+  description: "岳增五（YUE）——AI builder, creator，关注 AI 在真实生活中的能力边界。",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://yueonline.com",
   locale: "zh-CN",
 
   author: {
     name: "YUE",
-    bio: "AI builder, engineer at first-tree.ai.",
+    bio: "AI builder, creator.",
   },
 
-  /**
-   * 开场单段:lead 用 Newsreader italic;其余普通正文。
-   * first-tree.ai 在页面里链出去。
-   */
   intro: {
-    lead: "AI builder",
-    rest: ", engineer at first-tree.ai 解决agents在生产环境和应用场景中的工程问题，关注AI在真实生活中的能力边界。",
+    lead: "AI builder, creator",
+    rest: "，关注AI在真实生活中的能力边界。",
   },
 
   /** 多列列表;文案以 CONTENT.md 为准 */
   building: [
-    {
-      title: "OpenTag",
-      summary: "Your model, your machine, your AI coworker.",
-      href: "https://github.com/first-tree-ai/opentag",
-      external: true,
-    },
     {
       title: "First-Tree",
       summary: "Context-grounded agentic work for teams.",
@@ -61,7 +50,13 @@ export const site = {
   ] as Entry[],
   visuals: [
     {
-      title: "3000 Followers",
+      title: "Ermine",
+      summary: "可爱白鼬在雪地里奔跑",
+      href: "/visuals/ermine",
+      external: false,
+    },
+    {
+      title: "My X Followers",
       summary: "My followers.",
       href: "/visuals/first-thousand",
       external: false,

@@ -4,7 +4,8 @@ import { getAllPostsMeta } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const staticRoutes = ["", "/blog", "/about", "/visuals/gargantua", "/visuals/first-thousand"].map((p) => ({
+  const visuals = site.visuals.flatMap(({ href }) => href?.startsWith("/visuals/") ? [href] : []);
+  const staticRoutes = ["", "/blog", "/about", ...visuals].map((p) => ({
     url: `${site.url}${p}`,
     lastModified: now,
   }));

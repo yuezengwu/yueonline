@@ -33,22 +33,18 @@ Connect  ← 图标 · email · location
 - **lead**（Newsreader 斜体）:
 
 ```
-AI builder
+AI builder, creator
 ```
 
-- **rest**（普通正文；其中 `first-tree.ai` 在页面里做成链接）:
+- **rest**（普通正文）:
 
 ```
-, engineer at first-tree.ai 解决agents在生产环境和应用场景中的工程问题，关注AI在真实生活中的能力边界。
+，关注AI在真实生活中的能力边界。
 ```
 
 ## Building
 
 ```
-- title: OpenTag
-  summary: Your model, your machine, your AI coworker.
-  href: https://github.com/first-tree-ai/opentag
-  external: true
 - title: First-Tree
   summary: Context-grounded agentic work for teams.
   href: https://github.com/first-tree-ai/first-tree
@@ -64,7 +60,11 @@ AI builder
 ## Visuals
 
 ```
-- title: 3000 Followers
+- title: Ermine
+  summary: 可爱白鼬在雪地里奔跑
+  href: /visuals/ermine
+  external: false
+- title: My X Followers
   summary: My followers.
   href: /visuals/first-thousand
   external: false
