@@ -17,13 +17,11 @@ body {
 .back {
   position: fixed;
   z-index: 1;
-  top: max(24px, env(safe-area-inset-top));
-  left: max(24px, env(safe-area-inset-left));
-}
-
-.back:not(:focus-visible) {
-  clip-path: inset(100%);
-  pointer-events: none;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  margin: 0;
+  padding: 12px;
+  touch-action: manipulation;
 }
 
 main {

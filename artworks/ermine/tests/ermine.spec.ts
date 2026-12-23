@@ -26,6 +26,8 @@ test("Ermine opens without controls, keeps the dragged view and supports keyboar
   const scene = page.getByRole("main");
   await expect(scene).toHaveAttribute("data-frame", "0");
   await expect(page.locator("button, input")).toHaveCount(0);
+  const back = page.getByRole("link", { name: "返回岳增五主页" });
+  await back.click({ trial: true });
   const first = await capture(page);
   await page.mouse.move(450, 300);
   await page.mouse.down();
@@ -44,7 +46,6 @@ test("Ermine opens without controls, keeps the dragged view and supports keyboar
   await page.keyboard.press("Space");
   await expect(scene).not.toHaveAttribute("data-frame", "0");
   await page.keyboard.press("Tab");
-  const back = page.getByRole("link", { name: "返回岳增五主页" });
   await expect(back).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(visuals).toBeVisible();
@@ -71,5 +72,7 @@ test("one finger changes the view without scrolling or starting playback", async
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
   await page.touchscreen.tap(192, 420);
   await expect(scene).not.toHaveAttribute("data-frame", "0");
+  await page.getByRole("link", { name: "返回岳增五主页" }).tap();
+  await expect(page.getByRole("region", { name: "Visuals" })).toBeVisible();
   await page.close();
 });
