@@ -201,18 +201,17 @@ function repeat(layer: ReturnType<typeof drops>) {
     for (let k = -1; k <= 1; k++) {
       const x = src[i] + k * dx,
         y = -src[i + 1] + k * dy;
-      if (x < -145 || x > 535 || y < -90 || y > 415) continue;
+      if (x < -246 || x > 648 || y < -155 || y > 480) continue;
       values.push(x, -y, ...src.slice(i + 2, i + 16));
     }
   }
   return values;
 }
 
-export function snowfield(canvas: HTMLCanvasElement) {
-  const renderer = new T.WebGLRenderer({ canvas, preserveDrawingBuffer: true, antialias: false });
-  renderer.setSize(side, side, false);
+export function snowfield(renderer: T.WebGLRenderer, target: T.WebGLRenderTarget) {
   const scene = new T.Scene();
-  const camera = new T.OrthographicCamera(0, side, 0, -side, 0.1, 5000);
+  const margin = (target.width - side) / 2;
+  const camera = new T.OrthographicCamera(-margin, side + margin, margin, -side - margin, 0.1, 5000);
   const tracks = trail();
   const layers = [
     splatCloud(repeat(terrain())),
@@ -226,6 +225,8 @@ export function snowfield(canvas: HTMLCanvasElement) {
   return (x: number, y: number, frame: number) => {
     for (const mark of tracks) mark.mesh.visible = frame >= mark.landing;
     camera.position.set(x, -y, 1000);
+    renderer.setRenderTarget(target);
     renderer.render(scene, camera);
+    renderer.setRenderTarget(null);
   };
 }
